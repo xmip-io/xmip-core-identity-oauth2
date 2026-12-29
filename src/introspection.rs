@@ -158,9 +158,9 @@ impl Http {
             codec::percent::encode(token, false)
         );
         let request = Request::new("POST", self.endpoint.path())
-            .header("Host", &self.endpoint.authority())
-            .header("Accept", "application/json")
-            .header("Content-Type", "application/x-www-form-urlencoded")
+            .header(codec::header::HOST, &self.endpoint.authority())
+            .header(codec::header::ACCEPT, codec::mime::JSON)
+            .header(codec::header::CONTENT_TYPE, codec::mime::FORM)
             .body(body.as_bytes());
         match &self.client {
             Some((id, secret)) => {
@@ -168,7 +168,10 @@ impl Http {
                 // one the request keeps is `net`'s.
                 let pair = zeroed::joined(&[id, secret]);
                 let basic = Zeroizing::new(codec::base64::encode(pair.as_bytes()));
-                request.header("Authorization", &zeroed::credential("Basic", &basic))
+                request.header(
+                    codec::header::AUTHORIZATION,
+                    &zeroed::credential("Basic", &basic),
+                )
             }
             None => request,
         }
