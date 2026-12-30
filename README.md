@@ -1,7 +1,7 @@
-# xmip-core-authenticate-oauth2
+# xmip-core-identity-oauth2
 
 Authenticate by OAuth 2.0: verifies an access token by introspection at the authorization server. A technology of
-[xmip-core-authenticate](https://github.com/xmip-io/xmip-core-authenticate).
+[xmip-core-identity](https://github.com/xmip-io/xmip-core-identity).
 
 It is inward alone. Outward, Xmip asks no authorization server for a token:
 one it holds is presented by `bearer`, and Kafka's SASL (Simple Authentication
@@ -11,7 +11,7 @@ and Security Layer) OAUTHBEARER is not spoken (open problem 278). The module dec
 It asks the authorization server's RFC 7662 introspection endpoint whether a
 token is active, and checks the window `nbf` and `exp` give where the answer
 gives them, that `iss` is the configured issuer and `aud` names the
-configured audience — the checks of `authenticate::claims`, which `jwt`,
+configured audience — the checks of `identity::authenticate::claims`, which `jwt`,
 `oidc` and `saml` make too — the required scopes, and that `sub` is the
 claim. An answer naming no `iss` or no `aud` is refused.
 

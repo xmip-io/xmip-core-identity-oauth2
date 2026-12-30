@@ -21,8 +21,8 @@
 //! the node is [`online`](Http::online). Otherwise the call is refused and
 //! the refusal says which of the two would change it.
 
-use authenticate::AuthenticateError;
-use authenticate::zeroed::{self, Zeroizing};
+use identity::authenticate::AuthenticateError;
+use identity::authenticate::zeroed::{self, Zeroizing};
 use net::Endpoint;
 use net::http::{self, Request};
 use std::fmt;

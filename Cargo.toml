@@ -1,9 +1,9 @@
 [package]
-name = "xmip-core-authenticate-oauth2"
+name = "xmip-core-identity-oauth2"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/xmip-io/xmip-core-authenticate-oauth2"
+repository = "https://github.com/xmip-io/xmip-core-identity-oauth2"
 description = "Authenticate by oauth2: verifies a token by introspection at the authorization server."
 publish.workspace = true
 
@@ -14,10 +14,9 @@ path = "src/lib.rs"
 # A Technology depends on its parent Capability, never the reverse
 # (repository-model.md): authenticate for the trait and Presented, context
 # for Verified, xcore for the mechanism catalog.
-authenticate = { workspace = true }
+identity = { workspace = true }
 # identify for the principal name types: no technology parses a principal
 # name itself (ADR-0054).
-identify = { workspace = true }
 context = { workspace = true }
 xcore = { workspace = true }
 # RFC 7662 answers in JSON with a boolean and an `aud` of either shape;

@@ -13,9 +13,9 @@
 
 use core::time::Duration;
 
-use authenticate::AuthenticateError;
-use authenticate::claims::Expected;
-use authenticate::clock::{Clock, seconds};
+use identity::authenticate::AuthenticateError;
+use identity::authenticate::claims::Expected;
+use identity::authenticate::clock::{Clock, seconds};
 use xcore::settings::{Applies, Fixed, Given, Kind, Presence, Read, Setting, Settings};
 
 use crate::{Http, Introspection, Verifier};
@@ -25,7 +25,7 @@ pub const LEEWAY: Duration = Duration::from_mins(1);
 
 /// The oauth2 authenticator's settings.
 pub const SETTINGS: &Settings = &Settings {
-    technology: "xmip-core-authenticate-oauth2",
+    technology: "xmip-core-identity-oauth2",
     settings: &[
         Setting {
             name: "introspection_endpoint",
@@ -158,7 +158,7 @@ mod tests {
         assert!(plain.message.contains("is not https"), "{plain}");
         assert!(
             missing.message.contains(
-                "xmip-core-authenticate-oauth2 requires \"introspection_endpoint\", and it is \
+                "xmip-core-identity-oauth2 requires \"introspection_endpoint\", and it is \
                  missing"
             ),
             "{missing}"
@@ -176,11 +176,11 @@ mod tests {
 
         assert_eq!(
             without("issuer"),
-            "xmip-core-authenticate-oauth2 requires \"issuer\", and it is missing"
+            "xmip-core-identity-oauth2 requires \"issuer\", and it is missing"
         );
         assert_eq!(
             without("audience"),
-            "xmip-core-authenticate-oauth2 requires \"audience\", and it is missing"
+            "xmip-core-identity-oauth2 requires \"audience\", and it is missing"
         );
         assert!(
             refusal(&location(&[("issuer", " ")])).contains("one is empty"),

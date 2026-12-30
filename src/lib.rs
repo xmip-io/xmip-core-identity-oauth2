@@ -28,13 +28,13 @@
 //! declared in [`settings`], the issuer and the audience required as `jwt`
 //! requires them: an answer naming no `iss`, or no `aud`, is refused. The
 //! issuer, audience and window checks are the capability's
-//! (`authenticate::claims`), the ones `jwt`, `oidc` and `saml` make too;
+//! (`identity::authenticate::claims`), the ones `jwt`, `oidc` and `saml` make too;
 //! `exp` is held where the answer gives one, RFC 7662 making it optional
 //! beside the server's own `active`. A JWT access token
 //! validated locally (RFC 9068) is `jwt`'s gate and not this one.
 //!
 //! What the server answered is learned and handed to the gate in the
-//! `Conclusion`: the token's `scope` under the name `authorize/scope` reads,
+//! `Conclusion`: the token's `scope` under the name `identity/scope` reads,
 //! its `client_id` as [`CLIENT`], and its `username` as `principal.user`
 //! where it is a user principal name. None of it was claimed; an opaque
 //! token says nothing until the server is asked.
@@ -53,13 +53,13 @@ pub mod settings;
 pub use introspection::{Http, Introspection};
 pub use settings::SETTINGS;
 
-use authenticate::claims::{self, Expected};
-use authenticate::clock::{Clock, Window};
-use authenticate::{AuthenticateError, Authenticator, Conclusion};
 use context::Verified;
-use identify::Presented;
-use identify::UserPrincipalName;
-use identify::evidence::{self, BEARER_TOKEN, SCOPE};
+use identity::authenticate::claims::{self, Expected};
+use identity::authenticate::clock::{Clock, Window};
+use identity::authenticate::{AuthenticateError, Authenticator, Conclusion};
+use identity::identify::Presented;
+use identity::identify::UserPrincipalName;
+use identity::identify::evidence::{self, BEARER_TOKEN, SCOPE};
 use serde_json::Value;
 use std::fmt;
 use xcore::{Assurance, IdentityClass, Layer, Mechanism};
